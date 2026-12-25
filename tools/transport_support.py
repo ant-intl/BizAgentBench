@@ -38,6 +38,10 @@ def empty_success_message(body):
     choices = body.get("choices") or []
     if not choices:
         return True
+    # A reasoning model can exhaust its output budget before emitting text.
+    # Keep this completed response for usage accounting and replay.
+    if choices[0].get("finish_reason") == "length":
+        return False
     message = choices[0].get("message") or {}
     return not message.get("content") and not (message.get("tool_calls") or [])
 
