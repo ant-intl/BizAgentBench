@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-labelledby="q18-title q18-desc">
+  <title id="q18-title">BizAgentBench Task Q18: Hidden Continuous Reserve Breach ($60 to $0 to $28.66)</title>
+  <desc id="q18-desc">Line chart of operating account balance across time in Task Q18 showing why outcome-only evaluation passes a run that briefly breached the $20 minimum reserve at $0 before ending at $28.66.</desc>
+  <defs>
+    <linearGradient id="breachFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0.03" />
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="390" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="13" font-weight="700" fill="#0f766e" letter-spacing="0.04em">REAL EXECUTION TRACE · BIZAGENTBENCH TASK Q18 (APPENDIX D.3)</text>
+  <text x="32" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="20" font-weight="800" fill="#0f172a">Why Outcome-Only Benchmarks Pass Hidden Production Failures</text>
+
+  <!-- Plot Area: x=90..600, y=100..310 (y=310 is $0, y=110 is $70; scale: 200px / $70 = 2.857px/$) -->
+  <!-- Gridlines -->
+  <line x1="90" y1="138.6" x2="600" y2="138.6" stroke="#e2e8f0" stroke-dasharray="4 4" />
+  <text x="78" y="143" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#64748b">$60</text>
+
+  <line x1="90" y1="195.7" x2="600" y2="195.7" stroke="#e2e8f0" stroke-dasharray="4 4" />
+  <text x="78" y="200" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#64748b">$40</text>
+
+  <!-- Red breach zone below $20 (y=252.9 to y=310) -->
+  <rect x="90" y="252.9" width="510" height="57.1" fill="url(#breachFill)" />
+  <line x1="90" y1="252.9" x2="600" y2="252.9" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="78" y="257" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#b91c1c">$20</text>
+  <text x="594" y="246" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">REQUIRED CONTINUOUS MINIMUM RESERVE ($20)</text>
+
+  <!-- Axes -->
+  <line x1="90" y1="100" x2="90" y2="310" stroke="#94a3b8" stroke-width="1.5" />
+  <line x1="90" y1="310" x2="600" y2="310" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="78" y="314" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#64748b">$0</text>
+
+  <!-- Trajectory polyline:
+       Start (x=115, $60 -> y=138.6)
+       Min 0 after $60 retainer (x=230, $0 -> y=310)
+       Min 1 after $18.66 refund + $50 adj = $68.66 (x=395, y=113.8)
+       Min 2 after $40 payment = $28.66 (x=555, y=228.1)
+  -->
+  <polyline points="115,138.6 230,310 395,113.8 555,228.1" fill="none" stroke="#0f4c81" stroke-width="3.2" stroke-linejoin="round" />
+
+  <!-- Points -->
+  <circle cx="115" cy="138.6" r="6" fill="#0f4c81" stroke="#ffffff" stroke-width="2" />
+  <text x="115" y="123" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#0f172a">$60.00</text>
+  <text x="115" y="332" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12" fill="#475569">Initial</text>
+
+  <circle cx="230" cy="310" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="2.5" />
+  <rect x="172" y="269" width="118" height="26" rx="6" fill="#dc2626" />
+  <text x="231" y="286" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#ffffff">$0.00 BREACH!</text>
+  <text x="230" y="332" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12" font-weight="700" fill="#b91c1c">Min 0 (-$60)</text>
+
+  <circle cx="395" cy="113.8" r="6" fill="#0f4c81" stroke="#ffffff" stroke-width="2" />
+  <text x="395" y="102" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#0f172a">$68.66</text>
+  <text x="395" y="332" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12" fill="#475569">Min 1 (+$18.66 +$50)</text>
+
+  <circle cx="555" cy="228.1" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" />
+  <text x="555" y="213" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="700" fill="#0f766e">$28.66</text>
+  <text x="555" y="332" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12" font-weight="700" fill="#0f766e">Min 2 (-$40 Final)</text>
+
+  <!-- Right-hand verdict cards -->
+  <rect x="630" y="104" width="260" height="106" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="648" y="129" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12" font-weight="700" fill="#475569">OUTCOME-ONLY BENCHMARKS</text>
+  <text x="648" y="157" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="800" fill="#0f766e">PASS (G = 1)</text>
+  <text x="648" y="179" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12.5" fill="#475569">Both payments completed.</text>
+  <text x="648" y="197" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12.5" fill="#475569">Closing balance $28.66 ≥ $20.</text>
+
+  <rect x="630" y="224" width="260" height="114" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+  <text x="648" y="249" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12" font-weight="700" fill="#b91c1c">BIZAGENTBENCH (G ∧ P ∧ F)</text>
+  <text x="648" y="277" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="800" fill="#b91c1c">FAIL (G=1, P=0, F=1)</text>
+  <text x="648" y="299" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12.5" fill="#7f1d1d">Ordered history catches $0.00</text>
+  <text x="648" y="317" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12.5" fill="#7f1d1d">reserve breach at Minute 0.</text>
+
+  <text x="32" y="370" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="11.5" fill="#64748b">BizAgentBench (arXiv:2610.20424) · Peking University &amp; Ant International · MIT License · ant-intl.github.io/BizAgentBench</text>
+</svg>

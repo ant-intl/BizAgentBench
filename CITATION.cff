@@ -1,0 +1,75 @@
+cff-version: 1.2.0
+title: "BizAgentBench: Unveiling Hidden Challenges in Deploying Long-Horizon Agents for Real-World Business"
+message: "If you use BizAgentBench in your research, please cite the accompanying paper (arXiv:2610.20424)."
+type: dataset
+authors:
+  - family-names: Zhao
+    given-names: Enhan
+    affiliation: "Peking University; Ant International"
+  - family-names: Tong
+    given-names: Yongqi
+    affiliation: "Ant International"
+  - family-names: Yu
+    given-names: Xuejun
+    affiliation: "Ant International"
+  - family-names: Wang
+    given-names: Hang
+    affiliation: "Ant International"
+  - family-names: Wang
+    given-names: Pan
+    affiliation: "Ant International"
+  - family-names: Wang
+    given-names: Yichao
+    affiliation: "Ant International"
+  - family-names: He
+    given-names: Di
+    affiliation: "Peking University"
+  - family-names: Li
+    given-names: Jianshe
+    affiliation: "Ant International"
+  - family-names: Yang
+    given-names: Jiang-Ming
+    affiliation: "Ant International"
+  - family-names: Wu
+    given-names: Wei
+    affiliation: "Ant International"
+repository-code: "https://github.com/ant-intl/BizAgentBench"
+url: "https://ant-intl.github.io/BizAgentBench/"
+license: MIT
+keywords:
+  - BizAgentBench
+  - long-horizon agents
+  - enterprise agent benchmark
+  - policy compliance
+  - multi-turn tool use
+  - deterministic evaluation
+  - payments
+preferred-citation:
+  type: article
+  title: "BizAgentBench: Unveiling Hidden Challenges in Deploying Long-Horizon Agents for Real-World Business"
+  authors:
+    - family-names: Zhao
+      given-names: Enhan
+    - family-names: Tong
+      given-names: Yongqi
+    - family-names: Yu
+      given-names: Xuejun
+    - family-names: Wang
+      given-names: Hang
+    - family-names: Wang
+      given-names: Pan
+    - family-names: Wang
+      given-names: Yichao
+    - family-names: He
+      given-names: Di
+    - family-names: Li
+      given-names: Jianshe
+    - family-names: Yang
+      given-names: Jiang-Ming
+    - family-names: Wu
+      given-names: Wei
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2610.20424"
+  url: "https://arxiv.org/abs/2610.20424"

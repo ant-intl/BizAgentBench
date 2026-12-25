@@ -31,9 +31,14 @@
   <meta property="og:title" content="BizAgentBench — Deterministic Long-Horizon Benchmark for Real-World Business Agents" />
   <meta property="og:description" content="Reaching the right final state isn't enough when an agent drains a minimum reserve mid-run or skips approval. 789 policy docs, 601 tools, 50 tasks, zero LLM judge (MIT)." />
   <meta property="og:url" content="https://ant-intl.github.io/BizAgentBench/" />
+  <meta property="og:image" content="https://ant-intl.github.io/BizAgentBench/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BizAgentBench — Task Q18 Hidden Reserve Breach ($60 to $0 to $28.66), 789 Policy Docs, 601 Tools" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BizAgentBench (arXiv:2610.20424) — Beyond Outcome-Only Agent Evaluation" />
   <meta name="twitter:description" content="Deterministic Goal, Process, Protection, and Strict evaluation across 789 business policy docs and 601 discoverable tools (MIT)." />
+  <meta name="twitter:image" content="https://ant-intl.github.io/BizAgentBench/assets/og.png" />
 
   <link rel="stylesheet" href="./assets/style.css" />
 
@@ -217,6 +222,10 @@
       <p>
         Standard agent benchmarks ask: <em>&ldquo;Does the final database state match the goal?&rdquo;</em> Real business operations fail on <strong>what happened along the way</strong>—approvals, continuous balance invariants, fee budgets, expiring service windows, and conflicting documentation.
       </p>
+
+      <figure style="margin:20px 0;">
+        <img src="./assets/q18-reserve-breach.svg" alt="BizAgentBench Task Q18 real execution trace showing balance dropping from $60 to $0 (breaching the $20 minimum reserve) before ending at $28.66, which passes outcome-only checks but fails BizAgentBench Strict verification." style="width:100%;height:auto;display:block;border-radius:14px;" />
+      </figure>
 
       <div class="insights-grid">
         <article class="insight-card">
@@ -433,7 +442,7 @@
         </table>
       </div>
       <p class="table-note">
-        *Claude Opus 5 and Muse Spark 1.3 report 1 run/task; all other models report 3-run averages across 50 tasks (150 runs each). Default user simulator: DeepSeek-V4.1-Flash. Want to add your model? Open an issue or PR on <a href="https://github.com/ant-intl/BizAgentBench/issues" rel="noopener">GitHub</a> with your <code>summary.json</code> and <code>experiment.json</code>.
+        *Claude Opus 5 and Muse Spark 1.3 report 1 run/task; all other models report 3-run averages across 50 tasks (150 runs each). Default user simulator: DeepSeek-V4.1-Flash. Want to add your model? <a href="https://github.com/ant-intl/BizAgentBench/issues/new?template=leaderboard-submission.yml" rel="noopener">Submit your model via GitHub Issue</a> with your <code>summary.json</code> and <code>experiment.json</code>.
       </p>
     </section>
 

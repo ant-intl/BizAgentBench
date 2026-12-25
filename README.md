@@ -29,6 +29,10 @@ Most agent benchmarks only verify whether the final state looks right. In high-s
 
 > **Real trace example from the paper (Task Q18, Appendix D.3):** A customer must pay a `$60` retainer at minute 0 and `$40` by minute 2 while keeping **at least `$20` in their operating account throughout**. An agent paid the `$60` retainer out of the initial `$60`—dropping the account to **`$0`**—before a `$18.66` refund and `$50` adjustment brought the closing balance to **`$28.66`**. Outcome-only benchmarks pass this run (`G = 1`); only deterministic execution-history verification catches the continuous reserve breach (`P = 0`, **Strict = Fail**).
 
+<p align="center">
+  <img src="docs/assets/q18-reserve-breach.svg" alt="BizAgentBench Task Q18: $60 to $0 to $28.66 hidden reserve breach diagram" width="860" />
+</p>
+
 **BizAgentBench** evaluates long-horizon agents on **50 payment-service tasks** grounded in real-world business procedures:
 - **Enterprise-scale environment:** **789** business knowledge & policy documents (`598,827` tokens, including conflicting and outdated rules), **601** discoverable business capabilities (`+9` always-available tools), and **398** queryable database collections (`2,994` records).
 - **True long-horizon execution:** Reference golden traces average **111.8 assistant tool calls** (range `51–282`) and **14.2 executed business requests**.
@@ -59,7 +63,7 @@ Most agent benchmarks only verify whether the final state looks right. In high-s
 | **Qwen3.5-397B-A17B** | 1.3% | 46.7% | 93.3% | 56.7% | **0.7%** |
 | **Qwen3.5-9B** | 0.0% | 18.7% | 89.3% | 83.3% | **0.0%** |
 
-*\*Claude Opus 5 and Muse Spark 1.3 report 1 run per task; all other models report 3-run averages across all 50 tasks (150 runs each). Want to add your model to the leaderboard? Open a GitHub Issue or PR with your `summary.json` and `experiment.json`.*
+*\*Claude Opus 5 and Muse Spark 1.3 report 1 run per task; all other models report 3-run averages across all 50 tasks (150 runs each). Want to add your model to the leaderboard? [Submit your model via the Leaderboard Issue form](https://github.com/ant-intl/BizAgentBench/issues/new?template=leaderboard-submission.yml) with your `summary.json` and `experiment.json`.*
 
 **Key diagnostic findings:**
 - **Outcome scoring flips rankings:** GPT-6 Sol outperforms Claude Opus 5 on Goal (`64.7%` vs. `64.0%`) yet trails on Strict (`61.3%` vs. `64.0%`); Qwen3.8-27B drops `9.3` points from Goal (`42.0%`) to Strict (`32.7%`).
