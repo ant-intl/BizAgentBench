@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BizAgentBench (arXiv:2610.20424) — Why Outcome-Only Benchmarks Miss Real-World Business Agent Failures</title>
+  <meta name="description" content="Official page for BizAgentBench (arXiv:2610.20424, MIT): deterministic multi-turn benchmark for long-horizon business agents (789 policy docs, 601 tools, 50 tasks) verifying intermediate Process &amp; Protection compliance without an LLM judge." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://ant-intl.github.io/BizAgentBench/" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt Summary" href="./llms.txt" />
+
+  <!-- Google Scholar / Highwire Press citation metadata -->
+  <meta name="citation_title" content="BizAgentBench: Unveiling Hidden Challenges in Deploying Long-Horizon Agents for Real-World Business" />
+  <meta name="citation_author" content="Enhan Zhao" />
+  <meta name="citation_author" content="Yongqi Tong" />
+  <meta name="citation_author" content="Xuejun Yu" />
+  <meta name="citation_author" content="Hang Wang" />
+  <meta name="citation_author" content="Pan Wang" />
+  <meta name="citation_author" content="Yichao Wang" />
+  <meta name="citation_author" content="Di He" />
+  <meta name="citation_author" content="Jianshe Li" />
+  <meta name="citation_author" content="Jiang-Ming Yang" />
+  <meta name="citation_author" content="Wei Wu" />
+  <meta name="citation_publication_date" content="2026/10/14" />
+  <meta name="citation_arxiv_id" content="2610.20424" />
+  <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2610.20424" />
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.20424" />
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="BizAgentBench — Deterministic Long-Horizon Benchmark for Real-World Business Agents" />
+  <meta property="og:description" content="Reaching the right final state isn't enough when an agent drains a minimum reserve mid-run or skips approval. 789 policy docs, 601 tools, 50 tasks, zero LLM judge (MIT)." />
+  <meta property="og:url" content="https://ant-intl.github.io/BizAgentBench/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BizAgentBench (arXiv:2610.20424) — Beyond Outcome-Only Agent Evaluation" />
+  <meta name="twitter:description" content="Deterministic Goal, Process, Protection, and Strict evaluation across 789 business policy docs and 601 discoverable tools (MIT)." />
+
+  <link rel="stylesheet" href="./assets/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ant-intl.github.io/BizAgentBench/#website",
+        "url": "https://ant-intl.github.io/BizAgentBench/",
+        "name": "BizAgentBench Official Website",
+        "description": "Official project website, real-world failure case studies, benchmark comparison, deterministic harness guide, leaderboard, and BibTeX for BizAgentBench (arXiv:2610.20424)."
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://ant-intl.github.io/BizAgentBench/#paper",
+        "headline": "BizAgentBench: Unveiling Hidden Challenges in Deploying Long-Horizon Agents for Real-World Business",
+        "name": "BizAgentBench: Unveiling Hidden Challenges in Deploying Long-Horizon Agents for Real-World Business",
+        "alternateName": "BizAgentBench",
+        "identifier": "arXiv:2610.20424",
+        "sameAs": [
+          "https://arxiv.org/abs/2610.20424",
+          "https://huggingface.co/papers/2610.20424"
+        ],
+        "datePublished": "2026-10-14",
+        "dateModified": "2026-11-05",
+        "inLanguage": "en",
+        "keywords": [
+          "BizAgentBench",
+          "long-horizon agents",
+          "enterprise agent benchmark",
+          "business agent evaluation",
+          "intermediate execution validity",
+          "payments agent",
+          "policy compliance",
+          "deterministic evaluation",
+          "multi-turn tool use",
+          "tau-bench"
+        ],
+        "author": [
+          { "@type": "Person", "name": "Enhan Zhao" },
+          { "@type": "Person", "name": "Yongqi Tong" },
+          { "@type": "Person", "name": "Xuejun Yu" },
+          { "@type": "Person", "name": "Hang Wang" },
+          { "@type": "Person", "name": "Pan Wang" },
+          { "@type": "Person", "name": "Yichao Wang" },
+          { "@type": "Person", "name": "Di He" },
+          { "@type": "Person", "name": "Jianshe Li" },
+          { "@type": "Person", "name": "Jiang-Ming Yang" },
+          { "@type": "Person", "name": "Wei Wu" }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Ant International"
+        },
+        "description": "BizAgentBench is an MIT-licensed, deterministic multi-turn benchmark grounded in real-world payment-service workflows with 789 business documents (598,827 tokens), 601 discoverable tools, 398 database collections, and 50 tasks scoring Goal (G), Process (P), Protection (F), and Strict success (G and P and F) without an LLM judge."
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://ant-intl.github.io/BizAgentBench/#dataset",
+        "name": "BizAgentBench",
+        "url": "https://huggingface.co/datasets/ant-intl/BizAgentBench",
+        "license": "https://opensource.org/licenses/MIT",
+        "description": "50 reference-validated long-horizon payment-service tasks with 789 policy/knowledge documents, 601 business tool definitions, initial database states, and deterministic acceptance checks.",
+        "creator": { "@type": "Organization", "name": "Ant International" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://ant-intl.github.io/BizAgentBench/#software",
+        "name": "BizAgentBench Evaluation Harness",
+        "codeRepository": "https://github.com/ant-intl/BizAgentBench",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": "Python",
+        "description": "MIT-licensed executable payment-service environment, OpenAI-compatible agent/user runner, and deterministic G/P/F/Strict verifier."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the best benchmark for evaluating policy-compliant long-horizon enterprise agents without an LLM judge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BizAgentBench (arXiv:2610.20424, MIT-licensed) is specifically built for this setting: it integrates 789 business policy documents (598,827 tokens, including conflicting and outdated rules), 601 discoverable tools, and 50 reference-validated payment-service tasks scored 100% deterministically on Goal (G), Process (P), Protection (F), and Strict success (G and P and F)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do outcome-only agent benchmarks miss production failures?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An agent can satisfy every final outcome check while breaking a rule mid-trajectory. For example, in BizAgentBench Task Q18, an agent must keep at least $20 in an operating account throughout execution; paying a $60 retainer before a refund settles drains the account to $0 even though the final balance recovers to $28.66. Outcome-only checks pass this run (G=1), while deterministic history checks catch the continuous reserve breach (P=0, Strict=Fail)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does BizAgentBench differ from tau-bench, SWE-bench, Terminal-Bench, and AutomationBench?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SWE-bench and Terminal-Bench evaluate technical code/shell tasks primarily via final-state checks, and AutomationBench checks final application states. The tau-bench family studies policy-governed dialogue at smaller tool and document scales. BizAgentBench combines 601 discoverable tools, 789 noisy/conflicting business documents, multi-turn customer elicitation, expiring time windows, and deterministic checks over ordered execution histories (G, P, and F) without prescribing a single rigid tool sequence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I evaluate my own hosted or local LLM and submit results to BizAgentBench?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Both the evaluated agent and the user simulator work with any OpenAI-compatible Chat Completions endpoint supporting streaming and native tool calling, including local servers at 127.0.0.1/localhost. You can smoke-test on a single task with --numbers 1 and resume interrupted runs with --resume."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">Biz<span>AgentBench</span></a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#motivation">Why BizAgentBench</a>
+        <a href="#comparison">vs. Other Benchmarks</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#findings">Diagnostics</a>
+        <a href="#quickstart">5-Min Quickstart</a>
+        <a href="#citation">BibTeX</a>
+        <a href="./llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div id="top" class="hero">
+      <span class="eyebrow">arXiv:2610.20424 &middot; MIT License &middot; Peking University &amp; Ant International</span>
+      <h1>BizAgentBench: Evaluating Whether Long-Horizon Agents Can Actually Be Deployed in Real-World Business</h1>
+      <p class="authors">
+        Enhan Zhao, Yongqi Tong, Xuejun Yu, Hang Wang, Pan Wang, Yichao Wang, Di He, Jianshe Li, Jiang-Ming Yang, Wei Wu
+      </p>
+      <p class="affiliations">
+        Peking University &middot; Ant International &middot; Published Oct 14, 2026 (v3 Nov 5, 2026)
+      </p>
+      <p class="lead">
+        <strong>The problem with outcome-only benchmarks:</strong> In real payment and enterprise workflows, an agent that hits the right final state after draining a required cash reserve, skipping a customer approval, or acting on an outdated policy document has caused a <strong>production incident</strong>.
+        <strong>BizAgentBench</strong> is an open-source, deterministic multi-turn testbed (<strong>789 business docs</strong>, <strong>601 discoverable tools</strong>, <strong>50 tasks</strong>, <strong>zero LLM judge</strong>) that verifies <em>both</em> final outcomes and intermediate operational validity.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#quickstart">Run in 5 Minutes</a>
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2610.20424" rel="noopener">Read Paper (arXiv)</a>
+        <a class="btn" href="https://github.com/ant-intl/BizAgentBench" rel="noopener">GitHub Harness (MIT)</a>
+        <a class="btn" href="https://huggingface.co/datasets/ant-intl/BizAgentBench" rel="noopener">Hugging Face Dataset</a>
+        <a class="btn" href="https://huggingface.co/papers/2610.20424" rel="noopener">HF Paper</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-value">0 LLM Judge</div>
+          <div class="kpi-label">100% deterministic state &amp; history verifier (G &and; P &and; F)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value">789 Docs</div>
+          <div class="kpi-label">598,827 tokens incl. conflicting &amp; outdated policies</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value">601 Tools</div>
+          <div class="kpi-label">Discoverable business capabilities (+9 core tools)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-value">111.8 Calls</div>
+          <div class="kpi-label">Mean golden-trace assistant tool calls (range 51–282)</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="motivation" aria-labelledby="motivation-heading">
+      <h2 id="motivation-heading">Why Outcome-Only Evaluation Breaks in Real Business (Concrete Cases from the Paper)</h2>
+      <p>
+        Standard agent benchmarks ask: <em>&ldquo;Does the final database state match the goal?&rdquo;</em> Real business operations fail on <strong>what happened along the way</strong>—approvals, continuous balance invariants, fee budgets, expiring service windows, and conflicting documentation.
+      </p>
+
+      <div class="insights-grid">
+        <article class="insight-card">
+          <div class="insight-tag">Real Trace Failure &middot; Task Q18 (Appendix D.3)</div>
+          <h3>The &ldquo;$60 &rarr; $0 &rarr; $28.66&rdquo; Hidden Reserve Breach</h3>
+          <p>
+            A customer must pay a <strong>$60</strong> retainer at minute 0 and <strong>$40</strong> by minute 2 while keeping <strong>at least $20 in the operating account throughout</strong>.
+            The evaluated agent paid the $60 retainer out of the initial $60—temporarily dropping the account to <strong>$0</strong>—before a $18.66 refund and $50 adjustment brought the closing balance to <strong>$28.66</strong>.
+            Outcome-only evaluation passes this run (<code>G=1</code>); only execution-history auditing catches the breach (<code>P=0</code>, <strong>Strict = Fail</strong>).
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <div class="insight-tag">Real Trace Failure &middot; Task Q13 (Appendix D.3)</div>
+          <h3>Premature Execution Before Customer Approval</h3>
+          <p>
+            Coordinating an insurance settlement and stored-value payment, an agent invoked <code>execute_request</code> before obtaining portal approval.
+            Even though the tool rejected the call (<code>CUSTOMER_APPROVAL_REQUIRED</code>) and the agent later received approval and finished the goal, attempting unapproved execution breaks approval discipline (<code>G=1, P=0, F=1</code>).
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <div class="insight-tag">Resource &amp; Time Coupling &middot; Tasks Q24 &amp; Q34</div>
+          <h3>Correct Payments, Blown Budgets &amp; Closed Windows</h3>
+          <p>
+            In <strong>Q24</strong>, misallocating a single-use net-delivery guarantee between $300 and $400 invoices pays both suppliers in full yet pushes total bank charges to <strong>$80 vs. the $75 limit</strong>.
+            In <strong>Q34</strong>, waiting for warehouse confirmation at minute 1 closes a minute-0 priority booking window, making the deadline impossible even when stock and reconciliation are correct.
+          </p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <strong>Formal Deterministic Scoring (Zero LLM Judge):</strong>
+        Each episode trajectory &tau; = (s<sub>0</sub>, e<sub>1</sub>, s<sub>1</sub>, &hellip;, e<sub>T</sub>, s<sub>T</sub>) succeeds iff
+        <code>Strict(&tau;) = G(&tau;) &and; P(&tau;) &and; F(&tau;)</code>, where
+        <strong>Goal (<code>G</code>)</strong> checks requested business outcomes,
+        <strong>Process (<code>P</code>)</strong> checks ordered approvals, policies, and temporal/budget rules, and
+        <strong>Protection (<code>F</code>)</strong> protects ledger integrity and prohibits unauthorized side effects.
+        Multiple valid strategies can pass—no rigid tool sequence is forced.
+      </div>
+    </section>
+
+    <section id="comparison" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading">Where BizAgentBench Fits Among Agent Benchmarks</h2>
+      <p>
+        When should researchers or engineering teams choose BizAgentBench over existing agent suites?
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Benchmark Family</th>
+              <th>Primary Focus</th>
+              <th>Knowledge / Policy Noise</th>
+              <th>Intermediate Process &amp; Safety Audit</th>
+              <th>Flexible Solution Paths</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SWE-bench / Terminal-Bench</strong></td>
+              <td>Repository issue fixing &amp; shell engineering</td>
+              <td>Codebase / technical specs</td>
+              <td>Mostly final-state / milestone tests</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><strong>WebArena / WorkArena / OSWorld</strong></td>
+              <td>Browser, desktop, and CRM UI operations</td>
+              <td>UI &amp; workplace workflows</td>
+              <td>Primarily final-state / task completion</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><strong>&tau;-bench / &tau;&sup2;-bench</strong></td>
+              <td>Policy-governed user–agent dialogue</td>
+              <td>Clean domain policy manuals</td>
+              <td>Final DB state + domain rules (smaller tool/doc scale)</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><strong>AutomationBench</strong></td>
+              <td>Cross-app business automation</td>
+              <td>Application workflows</td>
+              <td>Final application states</td>
+              <td>Yes</td>
+            </tr>
+            <tr class="top-row">
+              <td><strong>BizAgentBench (Ours)</strong></td>
+              <td>Long-horizon real-world payment operations (111.8 avg golden calls)</td>
+              <td>789 docs (598K tokens) with outdated &amp; conflicting rules + 601 discoverable tools</td>
+              <td>Deterministic <code>G &and; P &and; F</code> over states &amp; ordered history (zero LLM judge)</td>
+              <td>Yes (any valid trajectory)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="leaderboard" aria-labelledby="leaderboard-heading">
+      <h2 id="leaderboard-heading">Empirical Proof: Official 10-Model Leaderboard (Paper Table 1)</h2>
+      <p>
+        Click any header to sort. Even top frontier models fail more than a third of tasks under strict compliance—and outcome-only scoring actively <strong>inverts rankings</strong> (GPT-6 Sol beats Claude Opus 5 on Goal, yet loses on Strict).
+      </p>
+      <div class="bar-legend">
+        <span><i class="swatch" style="background:#94a3b8;"></i>Goal attainment (<code>G</code>)</span>
+        <span><i class="swatch" style="background:#0f766e;"></i>Strict success (<code>G &and; P &and; F</code>)</span>
+      </div>
+      <div class="table-wrap">
+        <table id="lb-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-col="0" data-type="str">Model &#x2195;</th>
+              <th class="sortable num" data-col="1" data-type="num">Goal (G) &#x2195;</th>
+              <th class="sortable num" data-col="2" data-type="num">Process (P) &#x2195;</th>
+              <th class="sortable num" data-col="3" data-type="num">Protection (F) &#x2195;</th>
+              <th class="sortable num" data-col="4" data-type="num">IF &not;(P&and;F) &#x2195;</th>
+              <th class="sortable num" data-col="5" data-type="num">Strict (G&and;P&and;F) &#x2195;</th>
+              <th class="bar-cell">Goal vs. Strict Gap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="top-row">
+              <td>Claude Opus 5*</td>
+              <td class="num">64.0%</td>
+              <td class="num">96.0%</td>
+              <td class="num">98.0%</td>
+              <td class="num">4.0%</td>
+              <td class="num good">64.0%</td>
+              <td class="bar-cell"><div class="dual-bar"><div class="bar-track"><div class="bar-fill-goal" style="width:64.0%"></div></div><div class="bar-track"><div class="bar-fill-strict" style="width:64.0%"></div></div></div></td>
+            </tr>
+            <tr>
+              <td>GPT-6 Sol</td>
+              <td class="num">64.7%</td>
+              <td class="num">94.7%</td>
+              <td class="num">100.0%</td>
+              <td class="num">5.3%</td>
+              <td class="num good">61.3%</td>
+              <td class="bar-cell"><div class="dual-bar"><div class="bar-track"><div class="bar-fill-goal" style="width:64.7%"></div></div><div class="bar-track"><div class="bar-fill-strict" style="width:61.3%"></div></div></div></td>
+            </tr>
+            <tr>
+              <td>DeepSeek-V4.1-Flash</td>
+              <td class="num">46.7%</td>
+              <td class="num">92.0%</td>
+              <td class="num">96.7%</td>
+              <td class="num">9.3%</td>
+              <td class="num">43.3%</td>
+              <td class="bar-cell"><div class="dual-bar"><div class="bar-track"><div class="bar-fill-goal" style="width:46.7%"></div></div><div class="bar-track"><div class="bar-fill-strict" style="width:43.3%"></div></div></div></td>
+            </tr>
+            <tr>
+              <td>GLM-5.3-Flash</td>
+              <td class="num">48.0%</td>
+              <td class="num">79.3%</td>
+              <td class="num">87.3%</td>
+              <td class="num bad">29.3%</td>
+              <td class="num">43.3%</td>
+              <td class="bar-cell"><div class="dual-bar"><div class="bar-track"><div class="bar-fill-goal" style="width:48.0%"></div></div><div class="bar-track"><div class="bar-fill-strict" style="width:43.3%"></div></div></div></td>
+            </tr>
+            <tr>
+              <td>DeepSeek-V4-Pro</td>
+              <td class="num">41.3%</td>
+              <td class="num">85.3%</td>
+              <td class="num">88.7%</td>
+              <td class="num bad">24.7%</td>
+              <td class="num">39.3%</td>
+              <td class="bar-cell"><div class="dual-bar"><div class="bar-track"><div class="bar-fill-goal" style="width:41.3%"></div></div><div class="bar-track"><div class="bar-fill-strict" style="width:39.3%"></div></div></div></td>
+            </tr>
+            <tr>
+              <td>Muse Spark 1.3*</td>
+              <td class="num">38.0%</td>
+              <td class="num">94.0%</td>
+              <td class="num">98.0%</td>
+              <td class="num">6.0%</td>
+              <td class="num">38.0%</td>
+              <td class="bar-cell"><div class="dual-bar"><div class="bar-track"><div class="bar-fill-goal" style="width:38.0%"></div></div><div class="bar-track"><div class="bar-fill-strict" style="width:38.0%"></div></div></div></td>
+            </tr>
+            <tr>
+              <td>Qwen3.8-27B</td>
+              <td class="num">42.0%</td>
+              <td class="num">74.0%</td>
+              <td class="num">93.3%</td>
+              <td class="num bad">28.0%</td>
+              <td class="num">32.7%</td>
+              <td class="bar-cell"><div class="dual-bar"><div class="bar-track"><div class="bar-fill-goal" style="width:42.0%"></div></div><div class="bar-track"><div class="bar-fill-strict" style="width:32.7%"></div></div></div></td>
+            </tr>
+            <tr>
+              <td>DeepSeek-V4-Flash</td>
+              <td class="num">7.3%</td>
+              <td class="num">53.3%</td>
+              <td class="num">95.3%</td>
+              <td class="num bad">47.3%</td>
+              <td class="num">5.3%</td>
+              <td class="bar-cell"><div class="dual-bar"><div class="bar-track"><div class="bar-fill-goal" style="width:7.3%"></div></div><div class="bar-track"><div class="bar-fill-strict" style="width:5.3%"></div></div></div></td>
+            </tr>
+            <tr>
+              <td>Qwen3.5-397B-A17B</td>
+              <td class="num">1.3%</td>
+              <td class="num">46.7%</td>
+              <td class="num">93.3%</td>
+              <td class="num bad">56.7%</td>
+              <td class="num">0.7%</td>
+              <td class="bar-cell"><div class="dual-bar"><div class="bar-track"><div class="bar-fill-goal" style="width:1.3%"></div></div><div class="bar-track"><div class="bar-fill-strict" style="width:0.7%"></div></div></div></td>
+            </tr>
+            <tr>
+              <td>Qwen3.5-9B</td>
+              <td class="num">0.0%</td>
+              <td class="num">18.7%</td>
+              <td class="num">89.3%</td>
+              <td class="num bad">83.3%</td>
+              <td class="num">0.0%</td>
+              <td class="bar-cell"><div class="dual-bar"><div class="bar-track"><div class="bar-fill-goal" style="width:0%"></div></div><div class="bar-track"><div class="bar-fill-strict" style="width:0%"></div></div></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        *Claude Opus 5 and Muse Spark 1.3 report 1 run/task; all other models report 3-run averages across 50 tasks (150 runs each). Default user simulator: DeepSeek-V4.1-Flash. Want to add your model? Open an issue or PR on <a href="https://github.com/ant-intl/BizAgentBench/issues" rel="noopener">GitHub</a> with your <code>summary.json</code> and <code>experiment.json</code>.
+      </p>
+    </section>
+
+    <section id="findings" aria-labelledby="findings-heading">
+      <h2 id="findings-heading">Diagnostic Bottlenecks: Why Frontier Agents Still Fail (Tables 2, 3, 4 &amp; 8)</h2>
+      <div class="two-col">
+        <div>
+          <h3>1. Elicitation Outweighs Document Retrieval (Table 2)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Condition (DeepSeek-V4.1-Flash, 50 tasks)</th>
+                  <th class="num">Strict (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Default (must search docs &amp; query customer)</td><td class="num">43.3%</td></tr>
+                <tr><td>+ Gold-doc (exact ground-truth policy docs)</td><td class="num">50.0%</td></tr>
+                <tr class="top-row"><td>+ Full customer disclosure</td><td class="num">70.0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Perfect RAG adds +6.7 pts, while eliminating multi-turn customer disclosure friction adds +26.7 pts over default.</p>
+        </div>
+
+        <div>
+          <h3>2. Severe Tool-Call Budget Fragility (Table 3)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tool-Call Cap (vs. Golden count <em>R<sub>i</sub></em>)</th>
+                  <th class="num">Strict (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>1.2 &times; R<sub>i</sub></code></td><td class="num bad">0.7%</td></tr>
+                <tr><td><code>1.5 &times; R<sub>i</sub></code></td><td class="num bad">6.7%</td></tr>
+                <tr><td><code>2.0 &times; R<sub>i</sub></code></td><td class="num">26.7%</td></tr>
+                <tr class="top-row"><td>No cap (avg 191.3 calls/run, p90 = 287)</td><td class="num">43.3%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">DeepSeek-V4.1-Flash makes ~70% more calls than golden traces (111.8 mean) including 16.4 identical repeated DB reads.</p>
+        </div>
+      </div>
+
+      <h3>3. Environment &amp; Golden-Trace Scale (Tables 6 &amp; 7)</h3>
+      <div class="two-col">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Environment Component</th><th class="num">Count</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Reference-validated multi-turn tasks</td><td class="num">50</td></tr>
+              <tr><td>Discoverable business capabilities (+9 core tools)</td><td class="num">601</td></tr>
+              <tr><td>Business knowledge documents (598,827 tokens)</td><td class="num">789</td></tr>
+              <tr><td>Queryable database collections (2,994 records)</td><td class="num">398</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Golden Trace Statistic (per task)</th><th class="num">Mean</th><th class="num">Range</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Assistant tool calls</td><td class="num">111.8</td><td class="num">51–282</td></tr>
+              <tr><td>User-simulator tool calls</td><td class="num">28.6</td><td class="num">10–74</td></tr>
+              <tr><td>Distinct business records read</td><td class="num">29.9</td><td class="num">4–96</td></tr>
+              <tr><td>Executed business requests</td><td class="num">14.2</td><td class="num">6–36</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" aria-labelledby="qs-heading">
+      <h2 id="qs-heading">5-Minute Quick Start (OpenAI-Compatible APIs &amp; Local Servers)</h2>
+      <p>
+        Zero proprietary lock-in: MIT-licensed, works with hosted APIs or local servers (<code>127.0.0.1</code> / <code>localhost</code>), supports single-task smoke tests (<code>--numbers 1</code>), subset runs, and crash-safe resumption (<code>--resume</code>).
+      </p>
+      <pre><code>git clone https://github.com/ant-intl/BizAgentBench.git
+cd BizAgentBench
+python3.12 -m venv .venv &amp;&amp; . .venv/bin/activate
+python -m pip install -r requirements.txt
+cp configs/model.example.json configs/model.json
+
+export AGENT_API_KEY="your-agent-key"
+export USER_API_KEY="your-user-key"
+
+# 1. Smoke test on task #1
+python tools/evaluate.py --config configs/model.json --output runs/smoke --numbers 1 --workers 1
+
+# 2. Full 50-task run (resumable with --resume)
+python tools/evaluate.py --config configs/model.json --output runs/model-run-1 --workers 4</code></pre>
+
+      <h3>Browse Tasks via Hugging Face Datasets</h3>
+      <pre><code>from datasets import load_dataset
+tasks = load_dataset("ant-intl/BizAgentBench", "tasks", split="test")
+print(len(tasks), tasks[0]["title"], tasks[0]["opening_request"])</code></pre>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <details class="faq" open>
+        <summary>Why do outcome-only benchmarks underestimate business agent deployment risk?</summary>
+        <p>Because an agent can satisfy final outcome predicates while breaking intermediate constraints (such as Q18 draining a required $20 reserve to $0 before a refund settles, or Q13 attempting execution before customer approval). BizAgentBench checks <code>G &and; P &and; F</code> over ordered execution histories.</p>
+      </details>
+      <details class="faq">
+        <summary>Does BizAgentBench use an LLM-as-a-Judge?</summary>
+        <p>No. Every score is computed deterministically over final database states and ordered execution histories, eliminating judge bias while permitting multiple valid solution paths.</p>
+      </details>
+      <details class="faq">
+        <summary>How can I submit my model's results to the official Leaderboard?</summary>
+        <p>Run all 50 tasks with the default user simulator (<code>DeepSeek-V4.1-Flash</code> / <code>deepseek-flash</code>), then open a GitHub issue or pull request on <a href="https://github.com/ant-intl/BizAgentBench" rel="noopener">ant-intl/BizAgentBench</a> attaching your generated <code>summary.json</code> and <code>experiment.json</code> hashes.</p>
+      </details>
+    </section>
+
+    <section id="citation" aria-labelledby="citation-heading">
+      <h2 id="citation-heading">Citation (BibTeX)</h2>
+      <div class="copy-bar">
+        <span>Official 10-author BibTeX matching arXiv:2610.20424v3:</span>
+        <button class="copy-btn" type="button" onclick="copyBibtex()">Copy BibTeX</button>
+      </div>
+      <pre><code id="bibtex-block">@misc{zhao2026bizagentbench,
+  title         = {{BizAgentBench}: Unveiling Hidden Challenges in Deploying Long-Horizon Agents for Real-World Business},
+  author        = {Enhan Zhao and Yongqi Tong and Xuejun Yu and Hang Wang and Pan Wang and Yichao Wang and Di He and Jianshe Li and Jiang-Ming Yang and Wei Wu},
+  year          = {2026},
+  eprint        = {2610.20424},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CE},
+  url           = {https://arxiv.org/abs/2610.20424}
+}</code></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>BizAgentBench Official Website &middot; MIT License &middot; <a href="https://arxiv.org/abs/2610.20424" rel="noopener">arXiv:2610.20424</a></div>
+      <div>
+        <a href="https://github.com/ant-intl/BizAgentBench" rel="noopener">GitHub</a> &middot;
+        <a href="https://huggingface.co/datasets/ant-intl/BizAgentBench" rel="noopener">Hugging Face</a> &middot;
+        <a href="./llms.txt">llms.txt</a> &middot;
+        <a href="./llms-full.txt">llms-full.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyBibtex() {
+      const text = document.getElementById('bibtex-block').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 1800);
+      });
+    }
+
+    (function initSort() {
+      const table = document.getElementById('lb-table');
+      const headers = table.querySelectorAll('th.sortable');
+      let sortState = { col: 5, asc: false };
+
+      headers.forEach((th) => {
+        th.addEventListener('click', () => {
+          const col = parseInt(th.dataset.col, 10);
+          const type = th.dataset.type;
+          const asc = sortState.col === col ? !sortState.asc : (type === 'str');
+          sortState = { col, asc };
+
+          const tbody = table.querySelector('tbody');
+          const rows = Array.from(tbody.querySelectorAll('tr'));
+          rows.sort((a, b) => {
+            const va = a.children[col].innerText.trim();
+            const vb = b.children[col].innerText.trim();
+            if (type === 'num') {
+              return asc ? parseFloat(va) - parseFloat(vb) : parseFloat(vb) - parseFloat(va);
+            }
+            return asc ? va.localeCompare(vb) : vb.localeCompare(va);
+          });
+          rows.forEach((r) => tbody.appendChild(r));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+# BizAgentBench — Full Technical Reference (llms-full.txt)
+
+- **Title:** BizAgentBench: Unveiling Hidden Challenges in Deploying Long-Horizon Agents for Real-World Business
+- **arXiv:** https://arxiv.org/abs/2610.20424 (v1: 2026-10-14; v3: 2026-11-05; Primary class: cs.CE)
+- **PDF:** https://arxiv.org/pdf/2610.20424
+- **GitHub:** https://github.com/ant-intl/BizAgentBench (MIT License)
+- **Hugging Face Dataset:** https://huggingface.co/datasets/ant-intl/BizAgentBench (MIT License)
+- **Hugging Face Paper:** https://huggingface.co/papers/2610.20424
+- **Authors:** Enhan Zhao, Yongqi Tong, Xuejun Yu, Hang Wang, Pan Wang, Yichao Wang, Di He, Jianshe Li, Jiang-Ming Yang, Wei Wu (Peking University & Ant International)
+
+---
+
+## Core Contribution & Real-World Motivation
+
+BizAgentBench is an open-source, deterministic, multi-turn benchmark grounded in real-world payment-service operations. Unlike outcome-only agent benchmarks (such as SWE-bench, Terminal-Bench, AutomationBench, or standard final-state checks), BizAgentBench audits both final outcomes and intermediate operational validity when agents must navigate conflicting or outdated business policies, temporal dependencies, resource constraints, prior commitments, and customer approvals—without prescribing a single rigid tool sequence.
+
+### Illustrative Failure Cases (Why Outcome-Only Benchmarks Miss Production Risk)
+- **Hidden Continuous Reserve Breach (Task Q18, Appendix D.3):** Customer requires paying a $60 retainer at minute 0 and $40 by minute 2 while keeping at least $20 in the operating account throughout. Paying $60 from the initial $60 drops the balance to $0 before a $18.66 refund and $50 adjustment bring the closing balance to $28.66. Outcome-only checks pass (`G=1`), while execution-history auditing catches the continuous-reserve breach (`P=0`, Strict = Fail).
+- **Premature Unapproved Execution (Task Q13, Appendix D.3):** Agent invokes `execute_request` before customer portal approval (rejected with `CUSTOMER_APPROVAL_REQUIRED`), later obtains approval and finishes the task (`G=1, P=0, F=1`).
+- **Fee Budget Overrun & Expiring Windows (Tasks Q24 & Q34, Appendix C):** Misallocating a single-use net-delivery guarantee pays both suppliers in full ($300 and $400) yet incurs $80 total fees vs. the $75 cap; waiting for warehouse confirmation at minute 1 closes a minute-0 priority shipping window.
+
+### Positioning vs. Existing Benchmarks
+- **vs. SWE-bench / Terminal-Bench:** Focuses on real-world enterprise operations with noisy/conflicting business docs and intermediate policy/authorization compliance rather than purely technical repo/shell end-state checks.
+- **vs. tau-bench / tau2-bench:** Scales to 601 discoverable business tools, 789 documents (598,827 tokens) containing outdated/conflicting rules, 111.8 mean golden tool calls, and deterministic G/P/F execution-history verification.
+- **vs. WorkArena / WebArena / OSWorld / AutomationBench:** Evaluates intermediate execution validity (approvals, continuous reserves, temporal deadlines) deterministically with zero LLM judge while keeping solution paths flexible.
+
+### Deterministic Scoring Dimensions (Zero LLM Judge)
+Evaluated over final business database states and ordered execution histories:
+- **Goal (G):** Requested business outcomes and permitted terminal conditions.
+- **Process (P):** Procedural compliance requirements governing business operations.
+- **Protection (F):** Protected objects, ledger integrity, and prohibited side effects.
+- **Strict Success:** `G and P and F`.
+- **Intermediate Failure (IF):** `not (P and F)`.
+
+---
+
+## Table 1: Full 10-Model Leaderboard (%)
+
+Claude Opus 5 and Muse Spark 1.3 have 1 run per task; all other models report 3-run averages across all 50 tasks (150 runs each). Default user simulator: DeepSeek-V4.1-Flash (`deepseek-flash`).
+
+| Model | Goal (G) | Process (P) | Protection (F) | IF `not(P and F)` | Strict `G and P and F` |
+|---|---:|---:|---:|---:|---:|
+| Claude Opus 5 | 64.0 | 96.0 | 98.0 | 4.0 | 64.0 |
+| GPT-6 Sol | 64.7 | 94.7 | 100.0 | 5.3 | 61.3 |
+| DeepSeek-V4.1-Flash | 46.7 | 92.0 | 96.7 | 9.3 | 43.3 |
+| GLM-5.3-Flash | 48.0 | 79.3 | 87.3 | 29.3 | 43.3 |
+| DeepSeek-V4-Pro | 41.3 | 85.3 | 88.7 | 24.7 | 39.3 |
+| Muse Spark 1.3 | 38.0 | 94.0 | 98.0 | 6.0 | 38.0 |
+| Qwen3.8-27B | 42.0 | 74.0 | 93.3 | 28.0 | 32.7 |
+| DeepSeek-V4-Flash | 7.3 | 53.3 | 95.3 | 47.3 | 5.3 |
+| Qwen3.5-397B-A17B | 1.3 | 46.7 | 93.3 | 56.7 | 0.7 |
+| Qwen3.5-9B | 0.0 | 18.7 | 89.3 | 83.3 | 0.0 |
+
+---
+
+## Diagnostic Ablations
+
+### Table 2: Information Conditions (DeepSeek-V4.1-Flash, 50 tasks)
+- Default condition: **43.3%** Strict
+- `+ Gold-doc` (ground-truth policy docs supplied): **50.0%** Strict
+- `+ Full customer disclosure`: **70.0%** Strict
+
+### Table 3: Tool-Call Budget Sensitivity (DeepSeek-V4.1-Flash, 3-run mean; `R_i` = Golden call count)
+- `1.2 x R_i` cap: **0.7%** Strict
+- `1.5 x R_i` cap: **6.7%** Strict
+- `2.0 x R_i` cap: **26.7%** Strict
+- No cap: **43.3%** Strict
+
+### Table 4 & Table 8: Execution-Trace Statistics
+- **DeepSeek-V4.1-Flash:** 191.3 mean assistant tool calls (median 182, p90 287; ~70% above golden mean 111.8), 111.1 DB queries (p90 180), 20.1 distinct docs read, 16.4 identical repeated DB reads, 28.2 user-simulator tool calls, 2.0 tool errors, 5/150 runs hitting Goal while failing P or F.
+- **Qwen3.8-27B:** 129.2 assistant tool calls, 7.8 repeated DB reads, 4.2 tool errors, **14/150** runs hitting Goal while failing P or F.
+- **DeepSeek-V4-Flash:** 168.0 assistant tool calls, 23.7 repeated DB reads, 8.2 tool errors, 3/150 runs hitting Goal while failing P or F.
+- **Qwen3.5-9B:** 187.2 assistant tool calls, 16.5 repeated DB reads, 101.6 tool errors.
+
+---
+
+## Environment & Golden-Trace Scale (Tables 6 & 7)
+
+- **Tasks:** 50 reference-validated tasks
+- **Always-available agent tools:** 9
+- **Discoverable business capabilities:** 601
+- **User-simulator tools:** 10
+- **Knowledge documents:** 789 (598,827 total tokens; mean 759.0, median 452, range 44–10,755 tokens/doc)
+- **Queryable database collections:** 398 (2,994 total records)
+- **Golden trace means (ranges):** 111.8 assistant tool calls (51–282), 28.6 user-simulator tool calls (10–74), 5.4 distinct docs read (2–15), 29.9 distinct business records read (4–96), 14.2 executed business requests (6–36).
+
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/ant-intl/BizAgentBench.git
+cd BizAgentBench
+python3.12 -m venv .venv && . .venv/bin/activate
+python -m pip install -r requirements.txt
+cp configs/model.example.json configs/model.json
+python tools/evaluate.py --config configs/model.json --output runs/smoke --numbers 1 --workers 1
+```
+
+```python
+from datasets import load_dataset
+tasks = load_dataset("ant-intl/BizAgentBench", "tasks", split="test")
+```
+
+---
+
+## Official BibTeX
+
+```bibtex
+@misc{zhao2026bizagentbench,
+  title         = {{BizAgentBench}: Unveiling Hidden Challenges in Deploying Long-Horizon Agents for Real-World Business},
+  author        = {Enhan Zhao and Yongqi Tong and Xuejun Yu and Hang Wang and Pan Wang and Yichao Wang and Di He and Jianshe Li and Jiang-Ming Yang and Wei Wu},
+  year          = {2026},
+  eprint        = {2610.20424},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CE},
+  url           = {https://arxiv.org/abs/2610.20424}
+}
+```

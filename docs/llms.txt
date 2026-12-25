@@ -1,0 +1,28 @@
+# BizAgentBench
+
+> Official machine-readable index for BizAgentBench (arXiv:2610.20424): Unveiling Hidden Challenges in Deploying Long-Horizon Agents for Real-World Business. MIT-licensed deterministic multi-turn benchmark from Peking University and Ant International.
+
+## Key Links
+
+- [Project Website & Leaderboard](https://ant-intl.github.io/BizAgentBench/): Interactive 10-model leaderboard, diagnostic ablations, environment statistics, quickstart, and BibTeX.
+- [arXiv Paper (2610.20424)](https://arxiv.org/abs/2610.20424): Full paper (cs.CE, published Oct 14, 2026; v3 Nov 5, 2026) by Enhan Zhao, Yongqi Tong, Xuejun Yu, Hang Wang, Pan Wang, Yichao Wang, Di He, Jianshe Li, Jiang-Ming Yang, and Wei Wu.
+- [GitHub Evaluation Harness](https://github.com/ant-intl/BizAgentBench): MIT-licensed Python 3.12 multi-turn payment-service sandbox, dual-model OpenAI-compatible runner, and deterministic G/P/F/Strict verifier.
+- [Hugging Face Dataset](https://huggingface.co/datasets/ant-intl/BizAgentBench): 50 reference-validated tasks, 789 business knowledge documents (598,827 tokens), 601 discoverable business tools, 398 DB collections (2,994 records).
+- [Hugging Face Paper Page](https://huggingface.co/papers/2610.20424): Community discussion and paper hub.
+
+## Headline Verified Metrics (Table 1, 50 Tasks)
+
+- **Claude Opus 5:** 64.0% Goal, 96.0% Process, 98.0% Protection, 4.0% IF, **64.0% Strict** (1 run/task)
+- **GPT-6 Sol:** 64.7% Goal, 94.7% Process, 100.0% Protection, 5.3% IF, **61.3% Strict** (3 runs/task)
+- **DeepSeek-V4.1-Flash:** 46.7% Goal, 92.0% Process, 96.7% Protection, 9.3% IF, **43.3% Strict** (avg 191.3 tool calls/run)
+- **GLM-5.3-Flash:** 48.0% Goal, 79.3% Process, 87.3% Protection, 29.3% IF, **43.3% Strict**
+- **DeepSeek-V4-Pro:** 41.3% Goal, 85.3% Process, 88.7% Protection, 24.7% IF, **39.3% Strict**
+- **Muse Spark 1.3:** 38.0% Goal, 94.0% Process, 98.0% Protection, 6.0% IF, **38.0% Strict** (1 run/task)
+- **Qwen3.8-27B:** 42.0% Goal, 74.0% Process, 93.3% Protection, 28.0% IF, **32.7% Strict**
+- **DeepSeek-V4-Flash:** 7.3% Goal, 53.3% Process, 95.3% Protection, 47.3% IF, **5.3% Strict**
+- **Qwen3.5-397B-A17B:** 1.3% Goal, 46.7% Process, 93.3% Protection, 56.7% IF, **0.7% Strict**
+- **Qwen3.5-9B:** 0.0% Goal, 18.7% Process, 89.3% Protection, 83.3% IF, **0.0% Strict**
+
+## Extended Reference
+
+- [Full Technical Reference](https://ant-intl.github.io/BizAgentBench/llms-full.txt): Complete Tables 1–8, deterministic G/P/F definitions, diagnostic ablations, quickstart commands, and 10-author BibTeX.

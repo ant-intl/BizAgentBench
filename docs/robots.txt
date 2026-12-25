@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome search engines, academic indexers, and AI search crawlers (GEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: SemanticScholarBot
+Allow: /
+
+Sitemap: https://ant-intl.github.io/BizAgentBench/sitemap.xml

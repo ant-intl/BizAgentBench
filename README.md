@@ -1,6 +1,15 @@
 <h1 align="center">BizAgentBench</h1>
+<p align="center"><strong>Unveiling Hidden Challenges in Deploying Long-Horizon Agents for Real-World Business</strong></p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2610.20424">
+    <img src="https://img.shields.io/badge/arXiv-2610.20424-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="arXiv 2610.20424" height="28" />
+  </a>
+  &nbsp;
+  <a href="https://ant-intl.github.io/BizAgentBench/">
+    <img src="https://img.shields.io/badge/Project_Page-Leaderboard-0F766E?style=for-the-badge" alt="Project Page &amp; Leaderboard" height="28" />
+  </a>
+  &nbsp;
   <a href="https://huggingface.co/papers/2610.20424">
     <img src="https://img.shields.io/badge/Hugging%20Face-Paper-FFD21E?style=for-the-badge&amp;logo=huggingface&amp;logoColor=FFD21E&amp;labelColor=303030" alt="Hugging Face Paper" height="28" />
   </a>
@@ -8,9 +17,54 @@
   <a href="https://huggingface.co/datasets/ant-intl/BizAgentBench">
     <img src="https://img.shields.io/badge/Hugging%20Face-Dataset-FFD21E?style=for-the-badge&amp;logo=huggingface&amp;logoColor=FFD21E&amp;labelColor=303030" alt="Hugging Face Dataset" height="28" />
   </a>
+  &nbsp;
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License" height="28" />
+  </a>
 </p>
 
-BizAgentBench evaluates agents on 50 payment-service tasks through multi-turn conversations and tool use. It reports Goal (G), Process (P), Protection (F), and Strict success using deterministic checks of business states and execution histories.
+## Why BizAgentBench?
+
+Most agent benchmarks only verify whether the final state looks right. In high-stakes real-world business operations like payments, **an intermediate policy violation, skipped customer approval, or temporary reserve breach is a production incident even when the final outcome passes**.
+
+> **Real trace example from the paper (Task Q18, Appendix D.3):** A customer must pay a `$60` retainer at minute 0 and `$40` by minute 2 while keeping **at least `$20` in their operating account throughout**. An agent paid the `$60` retainer out of the initial `$60`—dropping the account to **`$0`**—before a `$18.66` refund and `$50` adjustment brought the closing balance to **`$28.66`**. Outcome-only benchmarks pass this run (`G = 1`); only deterministic execution-history verification catches the continuous reserve breach (`P = 0`, **Strict = Fail**).
+
+**BizAgentBench** evaluates long-horizon agents on **50 payment-service tasks** grounded in real-world business procedures:
+- **Enterprise-scale environment:** **789** business knowledge & policy documents (`598,827` tokens, including conflicting and outdated rules), **601** discoverable business capabilities (`+9` always-available tools), and **398** queryable database collections (`2,994` records).
+- **True long-horizon execution:** Reference golden traces average **111.8 assistant tool calls** (range `51–282`) and **14.2 executed business requests**.
+- **Zero LLM-as-a-Judge:** Reports **Goal (`G`)**, **Process (`P`)**, **Protection (`F`)**, **Intermediate Failure (`¬(P ∧ F)`)**, and **Strict Success (`G ∧ P ∧ F`)** via 100% deterministic checks over business states and ordered execution histories, without prescribing a single rigid solution path.
+
+## Comparison with Existing Agent Benchmarks
+
+| Benchmark Family | Primary Focus | Policy / Tool Scale | Intermediate Process &amp; Safety Audit |
+| --- | --- | --- | --- |
+| SWE-bench / Terminal-Bench | Repository issue resolution &amp; shell engineering | Codebases &amp; technical specs | Mostly final-state / milestone tests |
+| WebArena / WorkArena / OSWorld | Browser, desktop, and CRM UI operations | UI &amp; workplace workflows | Primarily final-state completion |
+| τ-bench / τ²-bench | Policy-governed user–agent dialogue | Clean domain manuals (smaller tool/doc scale) | Final DB state + domain rules |
+| AutomationBench | Cross-app business automation | Application workflows | Final application states |
+| **BizAgentBench (Ours)** | **Long-horizon real-world payment operations** | **789 noisy/conflicting docs (598K tokens) + 601 discoverable tools** | **Deterministic `G ∧ P ∧ F` over states &amp; ordered history (zero LLM judge)** |
+
+## Benchmark Results (Paper Table 1)
+
+| Model | Goal (`G`) | Process (`P`) | Protection (`F`) | IF `¬(P∧F)` | **Strict (`G∧P∧F`)** |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Claude Opus 5\*** | 64.0% | 96.0% | 98.0% | 4.0% | **64.0%** |
+| **GPT-6 Sol** | 64.7% | 94.7% | 100.0% | 5.3% | **61.3%** |
+| **DeepSeek-V4.1-Flash** | 46.7% | 92.0% | 96.7% | 9.3% | **43.3%** |
+| **GLM-5.3-Flash** | 48.0% | 79.3% | 87.3% | 29.3% | **43.3%** |
+| **DeepSeek-V4-Pro** | 41.3% | 85.3% | 88.7% | 24.7% | **39.3%** |
+| **Muse Spark 1.3\*** | 38.0% | 94.0% | 98.0% | 6.0% | **38.0%** |
+| **Qwen3.8-27B** | 42.0% | 74.0% | 93.3% | 28.0% | **32.7%** |
+| **DeepSeek-V4-Flash** | 7.3% | 53.3% | 95.3% | 47.3% | **5.3%** |
+| **Qwen3.5-397B-A17B** | 1.3% | 46.7% | 93.3% | 56.7% | **0.7%** |
+| **Qwen3.5-9B** | 0.0% | 18.7% | 89.3% | 83.3% | **0.0%** |
+
+*\*Claude Opus 5 and Muse Spark 1.3 report 1 run per task; all other models report 3-run averages across all 50 tasks (150 runs each). Want to add your model to the leaderboard? Open a GitHub Issue or PR with your `summary.json` and `experiment.json`.*
+
+**Key diagnostic findings:**
+- **Outcome scoring flips rankings:** GPT-6 Sol outperforms Claude Opus 5 on Goal (`64.7%` vs. `64.0%`) yet trails on Strict (`61.3%` vs. `64.0%`); Qwen3.8-27B drops `9.3` points from Goal (`42.0%`) to Strict (`32.7%`).
+- **Elicitation outweighs RAG:** Giving DeepSeek-V4.1-Flash oracle policy documents lifts Strict from `43.3%` to `50.0%`, while full customer disclosure lifts it to **`70.0%`**.
+- **Severe tool-budget fragility:** DeepSeek-V4.1-Flash averages `191.3` tool calls/run (~70% above golden traces). Capping tool calls at `1.2×` golden collapses Strict from **`43.3%` to `0.7%`**.
 
 The task data, knowledge documents, simulated database, tools, and scoring rules are included. To run an evaluation, configure two models: the **agent** being tested and a **user simulator** that supplies customer information and approvals. Both roles can use a hosted API or a self-hosted model server.
 
