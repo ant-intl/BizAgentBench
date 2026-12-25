@@ -93,6 +93,12 @@ class StreamingHandler(BaseHTTPRequestHandler):
                 "choices": [{"delta": {"reasoning_content": "Check "}}],
             })
             self.send_chunk({"choices": [{"delta": {"reasoning_content": "terms."}}]})
+            if mode == "truncated":
+                self.send_chunk({"choices": [{"delta": {}, "finish_reason": "length"}],
+                                 "usage": {"total_tokens": 7}})
+                self.wfile.write(b"data: [DONE]\n\n")
+                self.wfile.flush()
+                return
             if mode == "tool":
                 self.send_chunk({"choices": [{"delta": {"tool_calls": [{
                     "index": 0, "id": "clock_call", "function": {
@@ -286,6 +292,24 @@ class EpisodeTimeoutTests(unittest.TestCase):
 
         if DOMAIN not in registry.get_info().domains:
             register()
+
+    def test_reasoning_only_output_limit_is_recorded_without_retry(self):
+        with local_server() as server, tempfile.TemporaryDirectory() as tmp:
+            settings = {
+                "agent": config(server, "normal"),
+                "user": config(server, "truncated"),
+                "episode_timeout_seconds": 5,
+                "max_errors": 16,
+                "seed": 0,
+            }
+            root = Path(tmp)
+            for _ in range(2):  # Repeat from the cached response.
+                result = evaluate.run_case("case_031", settings, root)
+                self.assertEqual(result["output_limit_roles"], ["user"])
+                self.assertEqual(result["usage"]["total_tokens"], 7)
+                self.assertIsNone(result["reward"])
+                self.assertEqual(len(server.requests), 1)
+                self.assertFalse((root / "case_031__trial0/provider_retries.jsonl").exists())
 
     def test_both_roles_timeout_with_scored_state_and_partial_receipts(self):
         for role in ("assistant", "user"):
