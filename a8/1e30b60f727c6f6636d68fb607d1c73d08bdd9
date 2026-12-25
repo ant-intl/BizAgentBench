@@ -1,0 +1,22 @@
+.github/ISSUE_TEMPLATE/leaderboard-submission.yml
+  h_f546a35e7e85b2 1-64
+CITATION.cff
+  h_f546a35e7e85b2 1-75
+README.md
+  h_f546a35e7e85b2 32-35,66
+docs/assets/q18-reserve-breach.svg
+  h_f546a35e7e85b2 1-76
+docs/index.html
+  h_f546a35e7e85b2 34-37,41,226-229,445
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "a81e30b60f727c6f6636d68fb607d1c73d08bdd9",
+  "prompts": {},
+  "humans": {
+    "h_f546a35e7e85b2": {
+      "author": "torch <torch@U-9H41LCVP-2257.local>"
+    }
+  }
+}
