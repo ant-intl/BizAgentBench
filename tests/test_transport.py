@@ -109,7 +109,8 @@ class StreamingHandler(BaseHTTPRequestHandler):
             if mode != "incomplete":
                 self.wfile.write(b"data: [DONE]\n\n")
                 self.wfile.flush()
-        except (BrokenPipeError, ConnectionResetError):
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # Windows can report WSAECONNABORTED when the client cancels a stream.
             self.server.disconnected.set()
 
 
