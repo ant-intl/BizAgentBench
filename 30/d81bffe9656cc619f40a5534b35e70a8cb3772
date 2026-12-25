@@ -1,0 +1,16 @@
+docs/google0678dcd7dabc5907.html
+  h_f546a35e7e85b2 1
+docs/index.html
+  h_f546a35e7e85b2 9-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "30d81bffe9656cc619f40a5534b35e70a8cb3772",
+  "prompts": {},
+  "humans": {
+    "h_f546a35e7e85b2": {
+      "author": "torch <torch@U-9H41LCVP-2257.local>"
+    }
+  }
+}
