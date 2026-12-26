@@ -264,6 +264,7 @@ def summarize(output: Path, tasks: list[dict]) -> dict:
         )
         for field in paper_fields
     }
+    paper_counts["intermediate_failure"] = len(scored) - paper_counts["process_protection_success"]
     summary = {
         "planned": len(tasks),
         "finished": len(rows),

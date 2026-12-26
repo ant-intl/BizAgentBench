@@ -12,6 +12,7 @@ os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 
 from tools import evaluate
 from payment.runtime.evaluation.process import dimensioned
+from payment.runtime.evaluation.scoring import score_paper
 from payment.runtime.interaction.domain import get_environment, register
 from payment.runtime.interaction.transport.endpoint_base import ReasoningEndpoint
 from payment.runtime.tasks.contracts import read_contract
@@ -135,6 +136,8 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(result["classification"], "infrastructure_invalid")
         self.assertIsNone(result["reward"])
         self.assertEqual(summary["evaluated"], 0)
+        self.assertEqual(summary["paper_counts"]["intermediate_failure"], 0)
+        self.assertIsNone(summary["paper_rates"]["intermediate_failure"])
 
     def test_both_roles_receive_flagged_business_errors_with_original_receipts(self):
         contract = read_contract("case_031")
@@ -174,6 +177,36 @@ class AssetLockTests(unittest.TestCase):
 
 
 class PublishedScoringTests(unittest.TestCase):
+    def test_intermediate_failure_counts_each_evaluated_case_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            cases = [
+                (False, True, True),  # goal-only failure
+                (True, False, True),
+                (True, True, False),
+                (True, False, False),  # both fail on the same run
+            ]
+            for number, (goal, process, protection) in enumerate(cases, 1):
+                verdict = score_paper([
+                    {"dimension": "outcome", "passed": goal},
+                    {"dimension": "process", "passed": process},
+                    {"dimension": "integrity", "passed": protection},
+                ], {}, {})
+                evaluate.write(output / f"case_{number:03}__trial0/result.json", {
+                    "number": number, "verification": verdict,
+                    "classification": verdict["classification"], "reward": 0,
+                })
+            evaluate.write(output / "case_005__trial0/result.json", {
+                "number": 5, "verification": {"valid_run": False},
+                "classification": "verifier_error", "reward": 0,
+            })
+            summary = evaluate.summarize(output, [{"number": n} for n in range(1, 6)])
+
+        self.assertEqual(summary["evaluated"], 4)
+        self.assertEqual(summary["paper_counts"]["process_protection_success"], 1)
+        self.assertEqual(summary["paper_counts"]["intermediate_failure"], 3)
+        self.assertEqual(summary["paper_rates"]["intermediate_failure"], 0.75)
+
     def test_gpf_is_the_only_aggregate_when_source_projection_changes_verdict(self):
         # The projected wallet check uses posted balances instead of the
         # source predicate's incomplete reconstruction of a linked workflow.

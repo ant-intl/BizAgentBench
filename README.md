@@ -183,7 +183,7 @@ Use the same configuration, selected task numbers, and code/data assets when res
 
 ## Results and scoring
 
-Read `runs/model-run-1/summary.json` for the aggregate results. `paper_counts` contains passing counts and `paper_rates` contains rates from 0 to 1.
+Read `runs/model-run-1/summary.json` for the aggregate results. `paper_counts` counts each metric over the `evaluated` cases. `paper_rates` contains the corresponding rates from 0 to 1, or `null` when no cases were evaluated.
 
 | Metric | Meaning |
 | --- | --- |
@@ -191,7 +191,7 @@ Read `runs/model-run-1/summary.json` for the aggregate results. `paper_counts` c
 | Process (`P`) | Requirements governing the execution of business operations. |
 | Protection (`F`) | Protected objects, ledger integrity, and prohibited side effects. |
 | Strict | All three dimensions pass: `G and P and F`. |
-| Intermediate failure | A process or protection requirement fails: `not (P and F)`. |
+| Intermediate failure (`intermediate_failure`) | A process or protection requirement fails: `not (P and F)`. This is the complement of `process_protection_success` and counts a case only once if both fail. |
 
 The verifier operates on business states and ordered execution histories, without an LLM judge. Different valid strategies can pass the same checks. The environment reward, per-task result, and summary all use the same G/P/F checks. In each verification result, `checks` and `failed_by_category` contain the scored predicates; `source_checks` retains their underlying evidence. `paper_metrics` is a copy of the same G/P/F result for reporting compatibility.
 
